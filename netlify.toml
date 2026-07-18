@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Prevents `next build` from failing when a database isn't reachable yet
+  # during the build/page-data-collection step. The app still requires a
+  # real DATABASE_URL at runtime (set this in Netlify's Environment Variables).
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
